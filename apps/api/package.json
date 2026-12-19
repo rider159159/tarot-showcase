@@ -1,0 +1,40 @@
+{
+  "name": "@tarot/api",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/app.ts"
+  },
+  "scripts": {
+    "dev": "tsx watch --env-file=../../.env src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "auth:generate": "DOTENV_CONFIG_PATH=../../.env auth generate --config src/auth.ts --output prisma/schema.prisma",
+    "import:legacy": "tsx --env-file-if-exists=../../.env scripts/import-legacy-readings.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.3.0",
+    "@hono/node-server": "2.1.1",
+    "@hono/zod-validator": "0.9.1",
+    "@prisma/adapter-pg": "7.10.0",
+    "@prisma/client": "7.10.0",
+    "@tarot/content": "workspace:*",
+    "better-auth": "1.7.6",
+    "hono": "4.13.9",
+    "ioredis": "6.0.0",
+    "pg": "8.23.0",
+    "zod": "4.6.5"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.4",
+    "@types/pg": "8.23.1",
+    "auth": "1.7.6",
+    "dotenv": "18.0.3",
+    "prisma": "7.10.0",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "vitest": "5.0.1"
+  }
+}

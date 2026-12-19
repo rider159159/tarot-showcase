@@ -1,0 +1,17 @@
+/* 牌名本來是標題文字：連結不換顏色，用一條淡淡的點線底線提示「點得下去」 */
+.link {
+	color: inherit;
+	text-decoration-line: underline;
+	text-decoration-style: dotted;
+	text-decoration-color: var(--c-hairline-strong);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.25em;
+	transition:
+		color var(--transition),
+		text-decoration-color var(--transition);
+}
+
+.link:hover {
+	color: var(--c-accent);
+	text-decoration-color: var(--c-accent);
+}

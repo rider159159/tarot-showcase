@@ -1,0 +1,37 @@
+.fieldset {
+	border: 1px solid var(--c-hairline);
+	padding: var(--sp-4);
+	margin-bottom: var(--sp-4);
+}
+
+.legend {
+	font-family: var(--font-mono);
+	font-size: var(--fs-sm);
+	letter-spacing: var(--ls-mono);
+	color: var(--c-text-3);
+	padding: 0 var(--sp-2);
+}
+
+.option {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--sp-2);
+	padding: var(--sp-2) 0;
+	cursor: pointer;
+}
+
+.option input {
+	accent-color: var(--c-accent);
+}
+
+.name {
+	color: var(--c-text-1);
+}
+
+.description {
+	width: 100%;
+	padding-left: var(--sp-6);
+	color: var(--c-text-3);
+	font-size: var(--fs-sm);
+}

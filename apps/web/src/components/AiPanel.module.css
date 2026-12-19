@@ -1,0 +1,155 @@
+.panel {
+	margin-top: var(--sp-6);
+	padding: var(--sp-4);
+	border: 1px solid var(--c-hairline);
+	background: var(--c-surface-1);
+}
+
+.start {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--sp-2);
+	text-align: center;
+}
+
+.title {
+	font-size: var(--fs-body);
+	color: var(--c-accent);
+	margin-bottom: var(--sp-3);
+}
+
+/* AI 回覆：AiText 把段落、粗體、條列畫成元素（解析在 lib/ai-markdown.ts） */
+.text {
+	overflow-wrap: anywhere;
+	color: var(--c-text-2);
+}
+
+.text > * + * {
+	margin-top: var(--sp-3);
+}
+
+.text ul,
+.text ol {
+	margin: 0;
+	padding-left: 1.4em;
+}
+
+.text li + li {
+	margin-top: var(--sp-1);
+}
+
+/* 600 是另外載的一組字（app/layout.tsx 的 serifBold），所以字型也要指過去；缺字時退回內文的字、由瀏覽器描粗 */
+.text strong,
+.heading {
+	color: var(--c-text-1);
+	font-family: var(--font-noto-serif-tc-bold), var(--font-serif);
+	font-weight: 600;
+}
+
+/* 使用者自己打的追問：純文字，換行照原樣 */
+.plain {
+	white-space: pre-wrap;
+}
+
+/* 串流中的游標：一條會閃的細線 */
+.cursor {
+	display: inline-block;
+	width: 1px;
+	height: 1em;
+	margin-left: 2px;
+	vertical-align: text-bottom;
+	background: var(--c-accent);
+	animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+	50% {
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cursor {
+		animation: none;
+	}
+}
+
+.chat {
+	list-style: none;
+	padding: 0;
+	margin: var(--sp-6) 0 0;
+	border-top: 1px solid var(--c-hairline);
+}
+
+.question,
+.answer {
+	padding: var(--sp-3) 0;
+	border-bottom: 1px solid var(--c-hairline);
+}
+
+.question .text {
+	color: var(--c-text-1);
+}
+
+.who {
+	display: block;
+	margin-bottom: var(--sp-1);
+}
+
+/* 最後一則追問沒有回答（AI 失敗）：一行說明＋重試 */
+.retry {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--sp-2);
+	margin-top: var(--sp-3);
+}
+
+.ask {
+	display: flex;
+	gap: var(--sp-2);
+	align-items: flex-end;
+	margin-top: var(--sp-4);
+}
+
+/* 16px：iOS 對焦字級小於 16px 的輸入框會自動放大頁面 */
+.ask textarea {
+	flex: 1;
+	min-width: 0;
+	padding: var(--sp-2) var(--sp-3);
+	font-size: var(--fs-body);
+	resize: vertical;
+}
+
+.error {
+	margin-top: var(--sp-3);
+}
+
+/* 過期提示（問題串的成員變了）：提示＋重新產生 */
+.stale {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--sp-2);
+	padding: var(--sp-3);
+	margin-bottom: var(--sp-4);
+	border: 1px solid var(--c-warning);
+}
+
+.stale p {
+	color: var(--c-warning);
+}
+
+.usage {
+	display: block;
+	margin-top: var(--sp-3);
+	text-align: right;
+}
+
+.subtitle {
+	display: block;
+	margin: calc(-1 * var(--sp-2)) 0 var(--sp-3);
+}

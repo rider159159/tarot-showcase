@@ -1,0 +1,23 @@
+# Claude Code 本機設定：會累積每一條核准過的 bash 指令，含 secret 的會自動被 commit
+.claude/settings.local.json
+
+node_modules
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# 建置產物
+dist
+.next
+coverage
+*.tsbuildinfo
+# Playwright（e2e/）的結果與報告
+test-results
+playwright-report
+blob-report
+# Prisma 7 產生的 client（每次 prisma generate 重建）
+apps/api/src/generated
+
+# Next.js 每次 dev／build／typegen 都會重新產生
+next-env.d.ts

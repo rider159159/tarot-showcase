@@ -1,0 +1,26 @@
+/* 串名最多 100 字（先列好題目沒寫名字時是第一題的前 100 字），沒有空格也要斷行 */
+.note {
+	text-align: center;
+	font-size: var(--fs-sm);
+	color: var(--c-text-3);
+	margin-top: var(--sp-4);
+	overflow-wrap: anywhere;
+}
+
+.actions {
+	display: flex;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: var(--sp-4);
+	margin-top: var(--sp-6);
+}
+
+.missing {
+	text-align: center;
+	padding: var(--sp-8) 0;
+	color: var(--c-text-2);
+}
+
+.missing .actions {
+	margin-top: var(--sp-4);
+}

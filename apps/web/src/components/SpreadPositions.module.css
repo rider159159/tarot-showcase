@@ -1,0 +1,51 @@
+.positions {
+	margin: 0 0 var(--sp-4);
+	padding: var(--sp-3) var(--sp-4);
+	border: 1px solid var(--c-hairline);
+}
+
+.title {
+	margin: 0 0 var(--sp-2);
+	font-family: var(--font-mono);
+	font-size: var(--fs-xs);
+	letter-spacing: var(--ls-mono);
+	color: var(--c-text-3);
+}
+
+.list {
+	margin: 0;
+	padding-left: var(--sp-6);
+	font-size: var(--fs-sm);
+}
+
+.list li + li {
+	margin-top: var(--sp-1);
+}
+
+.label {
+	color: var(--c-accent);
+	margin-right: var(--sp-2);
+}
+
+.description {
+	color: var(--c-text-3);
+}
+
+/* 選牌時「下一張」那一行：名稱一行、說明一行，置中 */
+.next {
+	margin: 0 0 var(--sp-6);
+	text-align: center;
+	min-height: 2.8em;
+}
+
+.nextLabel {
+	display: block;
+	color: var(--c-accent);
+	font-family: var(--font-mono);
+	letter-spacing: var(--ls-mono);
+}
+
+.next .description {
+	display: block;
+	font-size: var(--fs-sm);
+}

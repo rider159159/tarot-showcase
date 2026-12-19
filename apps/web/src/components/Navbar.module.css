@@ -1,0 +1,102 @@
+.nav {
+	background: var(--c-surface-1);
+	border-bottom: 1px solid var(--c-hairline);
+	padding: 0 var(--sp-4);
+}
+
+.inner {
+	max-width: var(--content-max);
+	height: 3.5rem;
+	margin: 0 auto;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--sp-3);
+}
+
+/* 導覽連結不讓位：名字再長也不能把連結擠成一字一行，要縮的是右邊的名字 */
+.links {
+	flex: none;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	gap: var(--sp-2);
+}
+
+.links a {
+	color: var(--c-text-3);
+	font-family: var(--font-mono);
+	font-size: var(--fs-xs);
+	letter-spacing: var(--ls-mono);
+	padding: var(--sp-2) var(--sp-3);
+	white-space: nowrap;
+	border-bottom: 1px solid transparent;
+	transition:
+		color var(--transition),
+		border-color var(--transition);
+}
+
+.links a:hover {
+	color: var(--c-text-1);
+}
+
+/* active 用月光色文字 ＋ 底部 hairline，不用背景塊 */
+.links a.active {
+	color: var(--c-accent);
+	border-bottom-color: var(--c-accent);
+}
+
+.user {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: var(--sp-3);
+}
+
+/* 顯示名稱最多 50 字（中文或沒有空格的英文都可能）：只排一行，放不下就截成「…」，全名在 title 裡 */
+.name {
+	min-width: 0;
+	max-width: 16em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	color: var(--c-text-3);
+	font-family: var(--font-mono);
+	font-size: var(--fs-xs);
+	letter-spacing: var(--ls-mono);
+}
+
+.logout,
+.login {
+	flex: none;
+	white-space: nowrap;
+	font-size: var(--fs-xs);
+	padding: var(--sp-1) var(--sp-3);
+}
+
+/*
+ * 手機：連結的左右留白收小，名字才分得到幾個字的位置。
+ * 多了「牌義」之後連結有四個，管理員再多一個「後台」是五個：360 寬時連結每邊留 6px、名字兩側的間隔收成 8px，管理員的名字還有約 43px（兩三個字）。
+ * 401～480 寬（多數大螢幕手機）不收的話，管理員的名字只剩一個字的寬度，所以門檻放到 480。
+ */
+@media (max-width: 480px) {
+	.nav {
+		padding: 0 var(--sp-3);
+	}
+
+	.inner,
+	.user {
+		gap: var(--sp-2);
+	}
+
+	.links {
+		gap: 0;
+	}
+
+	.links a {
+		padding: var(--sp-2) calc(var(--sp-3) / 2);
+	}
+}

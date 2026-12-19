@@ -1,0 +1,21 @@
+# 兩個 Dockerfile（apps/api、apps/web）的 build context 都是 repo 根目錄。
+# 本機的 node_modules、產生出來的檔案一律不帶進去，映像裡自己重裝、重產，才不會把 macOS 的東西塞進 ARM 的 Linux。
+**/node_modules
+**/.next
+**/dist
+**/coverage
+**/*.tsbuildinfo
+**/next-env.d.ts
+apps/api/src/generated
+
+# 密鑰絕不進映像
+**/.env
+**/.env.*
+
+# 跟執行無關的
+.git
+.github
+.scratch
+legacy
+docs
+**/.DS_Store

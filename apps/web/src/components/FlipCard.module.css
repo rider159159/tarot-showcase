@@ -1,0 +1,100 @@
+.card {
+	display: block;
+	width: 100%;
+	aspect-ratio: 220 / 380;
+	perspective: 900px;
+}
+
+.inner {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	transform-style: preserve-3d;
+	transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.flipped .inner {
+	transform: rotateY(180deg);
+}
+
+/* 翻開的瞬間（翻到一半、牌面轉過來的時候）牌面外圈亮一下（0.6 秒），光暈跟著牌面轉。
+   全部翻開、重看紀錄（instant）不亮 */
+.flipped:not(.instant) .front {
+	animation: reveal-glow 0.6s ease-out 0.25s;
+}
+
+@keyframes reveal-glow {
+	0% {
+		box-shadow: 0 0 0 0 transparent;
+	}
+	45% {
+		box-shadow: 0 0 18px 3px var(--c-accent);
+	}
+	100% {
+		box-shadow: 0 0 0 0 transparent;
+	}
+}
+
+/* 全部翻開、重看紀錄：直接是翻好的樣子（逆位也直接是倒的，不再轉一次） */
+.instant .inner,
+.instant .front.reversed img {
+	transition: none;
+}
+
+.face {
+	position: absolute;
+	inset: 0;
+	backface-visibility: hidden;
+	-webkit-backface-visibility: hidden;
+	overflow: hidden;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.face img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.back {
+	transform: rotateY(0deg);
+}
+
+.front {
+	transform: rotateY(180deg);
+	background: var(--c-surface-2);
+	border: 1px solid var(--c-hairline);
+}
+
+/* 逆位：先正著翻過來，翻到最後（0.5 秒）再花 0.4 秒轉成倒的，微微壓暗。
+   只轉這張圖：.inner 的 rotateY 是翻面，不是逆位，兩個不會疊成兩次轉向 */
+.front.reversed img {
+	filter: brightness(0.82) saturate(0.9);
+	transition: transform 0.4s ease-in-out 0.5s;
+}
+
+.flipped .front.reversed img {
+	transform: rotate(180deg);
+}
+
+.fallback {
+	color: var(--c-text-1);
+	font-size: var(--fs-sm);
+	text-align: center;
+	padding: var(--sp-2);
+}
+
+/* 減少動態效果：只留一張一張翻開的節奏，不轉面、不亮、逆位直接是倒的 */
+@media (prefers-reduced-motion: reduce) {
+	.inner,
+	.front.reversed img {
+		transition: none;
+	}
+
+	.flipped:not(.instant) .front {
+		animation: none;
+	}
+}

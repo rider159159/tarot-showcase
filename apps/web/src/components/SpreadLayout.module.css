@@ -1,0 +1,151 @@
+/* ---- 六芒星：容器寬高比 1 : 1.55，牌位用百分比定位（座標在 SpreadLayout.tsx） ---- */
+.star {
+	position: relative;
+	width: 100%;
+	max-width: 440px;
+	aspect-ratio: 1 / 1.55;
+	margin: 0 auto var(--sp-6);
+}
+
+.compact {
+	max-width: 230px;
+}
+
+.lines {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+
+.lines polygon {
+	fill: none;
+	stroke: var(--c-hairline-strong);
+	stroke-width: 0.4;
+}
+
+/* 主牌寬 18%：360px 寬的手機上約 65px，七個位置加補助牌不用左右捲動 */
+.starSlot {
+	position: absolute;
+	width: 18%;
+	transform: translate(-50%, -50%);
+}
+
+/* ---- 其他牌陣：一列，放不下就換行 ---- */
+.row {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: var(--sp-6) var(--sp-4);
+	margin: 0 auto var(--sp-6);
+}
+
+.rowSlot {
+	width: min(20vw, 96px);
+}
+
+/* ---- 牌位本身 ---- */
+.slotButton {
+	display: block;
+	width: 100%;
+	padding: 0;
+	margin: 0;
+	border: none;
+	background: transparent;
+	font: inherit;
+	color: inherit;
+	text-align: center;
+}
+
+button.slotButton {
+	cursor: pointer;
+}
+
+.cardWrap {
+	position: relative;
+}
+
+/* 牌眼：暖金色光暈，標出自動抽牌觸發的核心牌位 */
+.eyeCard {
+	box-shadow: 0 0 14px rgba(201, 168, 106, 0.55);
+	outline: 1px solid rgba(201, 168, 106, 0.7);
+}
+
+.eyeTag {
+	display: inline-block;
+	margin-top: 2px;
+	font-family: var(--font-mono);
+	font-size: 0.65rem;
+	letter-spacing: var(--ls-mono);
+	color: var(--c-warning);
+}
+
+.empty {
+	aspect-ratio: 220 / 380;
+	border: 1px dashed var(--c-hairline-strong);
+	transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+/* 下一張牌會放到這裡 */
+.next {
+	border: 1px solid var(--c-accent);
+	animation: glow 1.4s ease-in-out infinite;
+}
+
+@keyframes glow {
+	50% {
+		box-shadow: 0 0 12px var(--c-accent);
+	}
+}
+
+/* 剛放上牌背：從上方落下 */
+.placed {
+	animation: drop 0.35s ease-out;
+}
+
+@keyframes drop {
+	from {
+		opacity: 0;
+		transform: translateY(-24px) scale(1.1);
+	}
+}
+
+/* 補助牌：縮小，斜斜壓在主牌右下角（不超出主牌底部，下面的位置名稱才不會被蓋到） */
+.support {
+	position: absolute;
+	width: 58%;
+	right: -32%;
+	bottom: 6%;
+	transform: rotate(14deg);
+	filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.45));
+}
+
+.label {
+	display: block;
+	margin-top: var(--sp-1);
+	font-size: var(--fs-xs);
+	color: var(--c-text-2);
+	line-height: 1.3;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* 星形上名稱可以比牌寬一點 */
+.starSlot .label {
+	margin-left: -30%;
+	margin-right: -30%;
+}
+
+.number {
+	font-family: var(--font-mono);
+	color: var(--c-accent);
+	margin-right: 0.25em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.next,
+	.placed {
+		animation: none;
+	}
+}

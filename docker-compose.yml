@@ -1,0 +1,15 @@
+# 本機開發用，只有資料庫。線上的編排在 正式環境的 compose 設定（未公開）（第 5 段）。
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: tarot
+      POSTGRES_PASSWORD: tarot
+      POSTGRES_DB: tarot
+    ports:
+      - "5433:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+volumes:
+  db-data:

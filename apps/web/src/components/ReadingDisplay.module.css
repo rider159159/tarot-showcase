@@ -1,0 +1,71 @@
+.display {
+	margin-top: var(--sp-4);
+}
+
+.title {
+	text-align: center;
+	margin-bottom: var(--sp-4);
+}
+
+/* 問題最多 500 字，可能是一長串沒有空格的英文或網址：照樣斷行，不撐出橫向捲軸 */
+.question {
+	text-align: center;
+	color: var(--c-text-3);
+	margin-bottom: var(--sp-6);
+	overflow-wrap: anywhere;
+}
+
+.eyeBanner {
+	text-align: center;
+	font-size: var(--fs-sm);
+	color: var(--c-warning);
+	background: rgba(201, 168, 106, 0.1);
+	border: 1px solid rgba(201, 168, 106, 0.4);
+	padding: var(--sp-2) var(--sp-4);
+	margin: 0 0 var(--sp-6);
+}
+
+.divider {
+	border: none;
+	border-top: 1px solid var(--c-hairline);
+	margin: var(--sp-6) 0;
+}
+
+.feeling {
+	text-align: center;
+}
+
+.feelingTitle {
+	color: var(--c-accent);
+	font-size: var(--fs-body);
+	margin-bottom: var(--sp-3);
+}
+
+.footer {
+	display: block;
+	text-align: center;
+	margin-top: var(--sp-4);
+}
+
+.guide {
+	max-width: 36rem;
+	margin: 0 auto var(--sp-6);
+	font-size: var(--fs-sm);
+	color: var(--c-text-2);
+}
+
+.guide summary {
+	cursor: pointer;
+	width: fit-content;
+	margin: 0 auto;
+	color: var(--c-text-3);
+}
+
+.guideList {
+	margin: var(--sp-3) 0 0;
+	padding-left: var(--sp-6);
+}
+
+.guideList li + li {
+	margin-top: var(--sp-1);
+}

@@ -1,0 +1,189 @@
+.search {
+	display: flex;
+	gap: var(--sp-2);
+	align-items: center;
+	margin-bottom: var(--sp-6);
+}
+
+/* 16px：iOS 對焦字級小於 16px 的輸入框會自動放大頁面 */
+.search input {
+	flex: 1;
+	min-width: 0;
+	padding: var(--sp-2) var(--sp-3);
+	font-size: var(--fs-body);
+}
+
+.searchSummary {
+	display: block;
+	margin: calc(-1 * var(--sp-3)) 0 var(--sp-4);
+}
+
+.question mark {
+	background: transparent;
+	color: var(--c-accent);
+	border-bottom: 1px solid var(--c-accent);
+}
+
+.error {
+	margin-bottom: var(--sp-4);
+}
+
+.loading {
+	display: block;
+	text-align: center;
+}
+
+.empty {
+	text-align: center;
+	color: var(--c-text-3);
+	padding: var(--sp-12) 0;
+}
+
+.empty p {
+	font-size: var(--fs-h3);
+	margin-bottom: var(--sp-6);
+}
+
+.list {
+	display: flex;
+	flex-direction: column;
+	gap: var(--sp-3);
+}
+
+.item {
+	border: 1px solid var(--c-hairline);
+	overflow: hidden;
+}
+
+.header {
+	position: relative;
+	width: 100%;
+	padding: var(--sp-4);
+	background: transparent;
+	border: none;
+	text-align: left;
+	transition: background var(--transition);
+}
+
+.header:hover {
+	background: var(--c-surface-1);
+}
+
+.meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--sp-1) var(--sp-3);
+	margin-bottom: var(--sp-1);
+	/* 右上角留給展開的 ▼ */
+	padding-right: var(--sp-6);
+}
+
+.spread {
+	font-family: var(--font-mono);
+	font-size: var(--fs-xs);
+	letter-spacing: var(--ls-mono);
+	background: var(--c-surface-2);
+	color: var(--c-text-2);
+	padding: var(--sp-1) var(--sp-2);
+	white-space: nowrap;
+}
+
+/* 解讀過的紀錄：月光色細框，跟牌陣標籤區分開 */
+.badge {
+	font-family: var(--font-mono);
+	font-size: var(--fs-xs);
+	letter-spacing: var(--ls-mono);
+	color: var(--c-accent);
+	border: 1px solid var(--c-hairline-strong);
+	padding: 0 var(--sp-2);
+	white-space: nowrap;
+}
+
+.eyeBadge {
+	color: var(--c-warning);
+	border-color: rgba(201, 168, 106, 0.5);
+	background: rgba(201, 168, 106, 0.1);
+}
+
+/* 問題最多 500 字：沒有空格的英文也要斷行（.item 是 overflow: hidden，不斷行會被直接切掉） */
+.question {
+	font-size: var(--fs-sm);
+	color: var(--c-text-3);
+	margin: var(--sp-1) 0;
+	overflow-wrap: anywhere;
+}
+
+.names {
+	font-size: var(--fs-sm);
+	color: var(--c-text-1);
+	margin: var(--sp-1) 0 0;
+	padding-right: var(--sp-6);
+}
+
+.icon {
+	position: absolute;
+	right: var(--sp-4);
+	top: var(--sp-4);
+	font-size: var(--fs-xs);
+	color: var(--c-text-3);
+}
+
+.detail {
+	border-top: 1px solid var(--c-hairline);
+	padding: var(--sp-4);
+	background: var(--c-surface-1);
+}
+
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--sp-2);
+	margin-top: var(--sp-4);
+}
+
+/* 「問題串：串名」連結跟搬到別的串的選單：串名最多 100 字，按鈕最寬就是一整行，放不下截成「…」 */
+.actions > a,
+.actions > select {
+	max-width: 100%;
+}
+
+.actions > a {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.small {
+	font-size: var(--fs-xs);
+	padding: var(--sp-1) var(--sp-3);
+}
+
+/* 刪除鍵 hover 用柔粉，提示這是破壞性操作（多疊一個 class，才壓得過全站 .pill 的 hover） */
+.small.delete:hover:not(:disabled) {
+	border-color: var(--c-error);
+	color: var(--c-error);
+}
+
+.pagination {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: var(--sp-4);
+	margin-top: var(--sp-8);
+}
+
+.threadsLink {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var(--sp-1) var(--sp-3);
+	margin: calc(-1 * var(--sp-8)) 0 var(--sp-6);
+}
+
+/* 串名可能很長（最多 40 字）：一行放不下就截斷，不撐破手機版面 */
+.threadBadge {
+	max-width: 100%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}

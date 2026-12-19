@@ -1,0 +1,92 @@
+/* <dialog> 用 showModal() 打開，瀏覽器會放到最上層（不用 z-index）。這裡把它預設的置中小框改成蓋滿整個畫面 */
+.overlay {
+	position: fixed;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	max-height: none;
+	margin: 0;
+	padding: var(--sp-8);
+	border: none;
+	background: transparent;
+	color: inherit;
+	overflow: hidden;
+}
+
+.overlay[open] {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+}
+
+/* 暗底由下面的 .backdrop 按鈕負責（點它關閉），瀏覽器自己那層不用再疊一次 */
+.overlay::backdrop {
+	background: transparent;
+}
+
+.backdrop {
+	position: absolute;
+	inset: 0;
+	background: rgba(14, 10, 20, 0.92);
+	border: none;
+	padding: 0;
+	cursor: zoom-out;
+}
+
+.content {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--sp-4);
+	margin: 0;
+}
+
+.content img {
+	max-width: min(90vw, 520px);
+	max-height: 80vh;
+	width: auto;
+	height: auto;
+	object-fit: contain;
+	border: 1px solid var(--c-hairline-strong);
+}
+
+.content img.reversed {
+	transform: rotate(180deg);
+}
+
+.caption {
+	font-family: var(--font-mono);
+	font-size: var(--fs-sm);
+	letter-spacing: var(--ls-mono);
+	color: var(--c-text-2);
+	text-align: center;
+}
+
+.close {
+	position: absolute;
+	/* 在 DOM 裡排在全幅的 .backdrop 前面（焦點要先落在它身上），所以要墊高才不會被蓋住 */
+	z-index: 1;
+	top: var(--sp-6);
+	right: var(--sp-6);
+	width: 40px;
+	height: 40px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: transparent;
+	border: 1px solid var(--c-hairline-strong);
+	border-radius: var(--radius-pill);
+	color: var(--c-text-1);
+	font-family: var(--font-mono);
+	transition:
+		border-color var(--transition),
+		color var(--transition);
+}
+
+.close:hover {
+	border-color: var(--c-accent);
+	color: var(--c-accent);
+}

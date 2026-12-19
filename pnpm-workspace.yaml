@@ -1,0 +1,10 @@
+packages:
+  - apps/*
+  - packages/*
+  - e2e
+
+# pnpm 10 預設不跑依賴的 install script，這幾個需要
+onlyBuiltDependencies:
+  - prisma
+  - "@prisma/engines"
+  - esbuild

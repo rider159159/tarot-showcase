@@ -1,0 +1,191 @@
+/* 訪客才看得到：說明牌在瀏覽器裡抽、不上傳（docs/adr/0001），順便講登入之後多了什麼 */
+.guestNote {
+	margin: 0 0 var(--sp-8);
+	padding: var(--sp-3) var(--sp-4);
+	border: 1px solid var(--c-hairline-strong);
+	font-size: var(--fs-sm);
+	color: var(--c-text-2);
+}
+
+.guestNote strong {
+	color: var(--c-text-1);
+	font-weight: var(--fw);
+}
+
+/* 模式切換：兩段式 tab，底線標示 active */
+.tabs {
+	display: flex;
+	gap: var(--sp-2);
+	justify-content: center;
+	margin-bottom: var(--sp-8);
+	border-bottom: 1px solid var(--c-hairline);
+}
+
+.tab {
+	padding: var(--sp-3) var(--sp-6);
+	margin-bottom: -1px;
+	background: transparent;
+	border: none;
+	border-bottom: 2px solid transparent;
+	color: var(--c-text-3);
+	font-family: var(--font-mono);
+	font-size: var(--fs-sm);
+	letter-spacing: var(--ls-mono);
+	transition:
+		color var(--transition),
+		border-color var(--transition);
+}
+
+.tab:hover:not(:disabled) {
+	color: var(--c-text-1);
+}
+
+.tab.active {
+	color: var(--c-accent);
+	border-bottom-color: var(--c-accent);
+}
+
+.tab:disabled {
+	cursor: default;
+	opacity: 0.5;
+}
+
+.question {
+	margin-bottom: var(--sp-4);
+}
+
+.question label {
+	display: block;
+	font-family: var(--font-mono);
+	font-size: var(--fs-sm);
+	letter-spacing: var(--ls-mono);
+	color: var(--c-text-3);
+	margin-bottom: var(--sp-2);
+}
+
+.question textarea {
+	display: block;
+	width: 100%;
+	padding: var(--sp-3);
+	font-size: var(--fs-body);
+	resize: vertical;
+}
+
+.questionNote {
+	margin: var(--sp-2) 0 0;
+	font-size: var(--fs-sm);
+	color: var(--c-text-3);
+}
+
+.draw {
+	display: block;
+	width: 100%;
+	padding: var(--sp-4);
+	font-size: var(--fs-body);
+	margin-bottom: var(--sp-6);
+}
+
+.hint {
+	text-align: center;
+	color: var(--c-text-2);
+	font-size: var(--fs-sm);
+	margin: 0 0 var(--sp-6);
+}
+
+.actions {
+	display: flex;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: var(--sp-4);
+	margin-top: var(--sp-6);
+}
+
+/* 16px：iOS 對焦字級小於 16px 的輸入框會自動放大頁面 */
+.select {
+	display: block;
+	width: 100%;
+	padding: var(--sp-3);
+	font-size: var(--fs-body);
+}
+
+.planToggle {
+	display: flex;
+	gap: var(--sp-2);
+	align-items: flex-start;
+	margin-bottom: var(--sp-6);
+	font-size: var(--fs-sm);
+	color: var(--c-text-2);
+	cursor: pointer;
+}
+
+.planToggle input {
+	margin-top: 0.3em;
+	flex: none;
+}
+
+.planBanner {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: var(--sp-2);
+	padding: var(--sp-3) var(--sp-4);
+	margin-bottom: var(--sp-6);
+	border: 1px solid var(--c-hairline-strong);
+	color: var(--c-accent);
+}
+
+/* 題目組名最多 100 字，沒有空格也要斷行，不撐出橫向捲軸 */
+.planBanner > span {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.planLabel {
+	margin-top: var(--sp-4);
+}
+
+.planRow {
+	display: flex;
+	gap: var(--sp-2);
+	align-items: center;
+	margin-bottom: var(--sp-2);
+}
+
+.small {
+	font-size: var(--fs-xs);
+	padding: var(--sp-1) var(--sp-3);
+}
+
+/* 抽牌鈕正下方的重問提醒：貼著按鈕，按下去之前一定看得到 */
+.drawNotes {
+	margin: calc(var(--sp-4) * -1) 0 var(--sp-6);
+	text-align: center;
+}
+
+.drawNotes .questionNote {
+	margin-top: var(--sp-1);
+}
+
+/* 跳過過靜心的人才看得到：抽牌表單最下面一行小字（上緣跟 .drawNotes 一樣往上收，貼著上面那一塊） */
+.calmReset {
+	margin: calc(var(--sp-4) * -1) 0 var(--sp-6);
+	text-align: center;
+	font-size: var(--fs-sm);
+	color: var(--c-text-3);
+}
+
+.calmResetButton {
+	padding: 0;
+	border: 0;
+	background: none;
+	font: inherit;
+	color: var(--c-link);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+	cursor: pointer;
+}
+
+.calmResetButton:hover {
+	color: var(--c-link-hover);
+}

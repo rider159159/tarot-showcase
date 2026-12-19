@@ -1,0 +1,212 @@
+/* ===== 牌義列表（/cards） ===== */
+
+.intro {
+	max-width: 36em;
+	margin: calc(var(--sp-8) * -1) auto var(--sp-6);
+	color: var(--c-text-3);
+	font-size: var(--fs-sm);
+	text-align: center;
+}
+
+/* 跳到分組：手機上整副排下來很長，錢幣要捲很久 */
+.jump {
+	list-style: none;
+	margin: 0 0 var(--sp-8);
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: var(--sp-2);
+}
+
+.jumpLink {
+	font-size: var(--fs-xs);
+	padding: var(--sp-1) var(--sp-3);
+}
+
+.group {
+	margin-bottom: var(--sp-12);
+	/* 從上面的「跳到分組」點過來時，標題不要貼著畫面頂端 */
+	scroll-margin-top: var(--sp-4);
+}
+
+.groupHeader {
+	display: flex;
+	align-items: baseline;
+	gap: var(--sp-3);
+	margin-bottom: var(--sp-4);
+	padding-bottom: var(--sp-2);
+	border-bottom: 1px solid var(--c-hairline);
+}
+
+.groupTitle {
+	font-size: var(--fs-h2);
+}
+
+/* 360 寬排三欄、平板與桌機排六欄 */
+.grid {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+	gap: var(--sp-6) var(--sp-3);
+}
+
+.item {
+	display: flex;
+	flex-direction: column;
+	gap: var(--sp-1);
+	color: var(--c-text-1);
+	text-align: center;
+}
+
+/* 卡面圖的高度不一（600 寬、1007～1057 高）：列表統一成同一個比例，同一排的牌名才對得齊 */
+.item img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 600 / 1036;
+	object-fit: cover;
+	margin-bottom: var(--sp-1);
+	border: 1px solid var(--c-hairline);
+	transition: border-color var(--transition);
+}
+
+.item:hover img {
+	border-color: var(--c-accent);
+}
+
+.item:hover {
+	color: var(--c-accent);
+}
+
+.name {
+	line-height: var(--lh-tight);
+}
+
+.english {
+	color: var(--c-text-3);
+	font-family: var(--font-mono);
+	font-size: var(--fs-xs);
+	line-height: var(--lh-tight);
+	overflow-wrap: anywhere;
+}
+
+/* ===== 單張的牌義（/cards/<id>） ===== */
+
+.back {
+	margin-bottom: var(--sp-6);
+	font-family: var(--font-mono);
+	font-size: var(--fs-sm);
+	letter-spacing: var(--ls-mono);
+}
+
+.card {
+	display: flex;
+	gap: var(--sp-8);
+	align-items: flex-start;
+}
+
+.cardImage {
+	flex: none;
+	display: block;
+	width: 240px;
+	height: auto;
+	border: 1px solid var(--c-hairline);
+}
+
+.cardInfo {
+	flex: 1;
+	min-width: 0;
+}
+
+.cardName {
+	margin: var(--sp-1) 0;
+	font-size: var(--fs-h1);
+	letter-spacing: var(--ls-display);
+}
+
+.cardEnglish {
+	color: var(--c-text-3);
+	font-style: italic;
+	margin-bottom: var(--sp-4);
+}
+
+.keywords {
+	list-style: none;
+	margin: 0 0 var(--sp-6);
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--sp-2);
+}
+
+.keyword {
+	background: var(--c-surface-2);
+	color: var(--c-text-3);
+	font-family: var(--font-mono);
+	font-size: var(--fs-xs);
+	letter-spacing: var(--ls-mono);
+	padding: var(--sp-1) var(--sp-3);
+}
+
+.meaning {
+	border-top: 1px solid var(--c-hairline);
+	padding: var(--sp-4) 0;
+}
+
+/* 正逆位的標題跟結果頁的「（正位）／（逆位）」同一套：mono、月光色，逆位暗一階 */
+.meaningTitle {
+	margin-bottom: var(--sp-2);
+	color: var(--c-accent);
+	font-family: var(--font-mono);
+	font-size: var(--fs-sm);
+	letter-spacing: var(--ls-mono);
+}
+
+.reversedTitle {
+	color: var(--c-accent-dim);
+}
+
+.pager {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: var(--sp-3) var(--sp-6);
+	margin-top: var(--sp-8);
+	padding-top: var(--sp-4);
+	border-top: 1px solid var(--c-hairline);
+	font-family: var(--font-mono);
+	font-size: var(--fs-sm);
+	letter-spacing: var(--ls-mono);
+}
+
+.next {
+	margin-left: auto;
+}
+
+/* 手機：卡面放上面、置中，字排在底下 */
+@media (max-width: 600px) {
+	.card {
+		flex-direction: column;
+		align-items: center;
+		gap: var(--sp-6);
+	}
+
+	.cardImage {
+		width: min(200px, 60%);
+	}
+
+	.cardInfo {
+		width: 100%;
+	}
+
+	.cardInfo header {
+		text-align: center;
+	}
+
+	.keywords {
+		justify-content: center;
+	}
+}

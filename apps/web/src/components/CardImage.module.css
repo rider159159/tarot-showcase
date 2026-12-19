@@ -1,0 +1,60 @@
+/* 卡面是一顆按鈕：重置按鈕預設樣式，點了開 lightbox */
+.card {
+	flex-shrink: 0;
+	display: block;
+	margin: 0;
+	padding: 0 0 0 var(--sp-3);
+	background: transparent;
+	font: inherit;
+	cursor: zoom-in;
+	/* 左側 2px 標記條：正逆位的視覺訊號（逆位轉 180 度後它跑到右邊，而且顏色變暗） */
+	border: none;
+	border-left: 2px solid var(--c-accent);
+}
+
+.md {
+	width: 150px;
+}
+
+.sm {
+	width: 90px;
+	padding-left: var(--sp-2);
+}
+
+.reversed {
+	transform: rotate(180deg);
+	border-left-color: var(--c-accent-dim);
+}
+
+.card img {
+	display: block;
+	width: 100%;
+	height: auto;
+	/* 米白的卡圖在深色底上用 hairline 收邊，避免「浮空」 */
+	border: 1px solid var(--c-hairline);
+}
+
+/* 逆位卡圖微暗化，呼應逆位語意 */
+.reversed img {
+	filter: brightness(0.82) saturate(0.9);
+}
+
+.fallback {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	aspect-ratio: 600 / 1007;
+	padding: var(--sp-4);
+	background: var(--c-surface-2);
+	border: 1px solid var(--c-hairline);
+	color: var(--c-text-1);
+	font-size: var(--fs-h3);
+	text-align: center;
+	cursor: default;
+}
+
+@media (max-width: 480px) {
+	.md {
+		width: 120px;
+	}
+}

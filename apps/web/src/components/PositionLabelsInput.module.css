@@ -1,0 +1,58 @@
+.fieldset {
+	border: 1px solid var(--c-hairline);
+	padding: var(--sp-4);
+	margin-bottom: var(--sp-4);
+}
+
+.legend {
+	font-family: var(--font-mono);
+	font-size: var(--fs-sm);
+	letter-spacing: var(--ls-mono);
+	color: var(--c-text-3);
+	padding: 0 var(--sp-2);
+}
+
+.hint {
+	font-size: var(--fs-sm);
+	color: var(--c-text-3);
+	margin: 0 0 var(--sp-3);
+}
+
+.group {
+	margin-bottom: var(--sp-3);
+}
+
+.groupTitle {
+	display: block;
+	font-size: var(--fs-xs);
+	color: var(--c-accent);
+	margin-bottom: var(--sp-1);
+}
+
+.inputs {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+	gap: var(--sp-2);
+}
+
+.item {
+	display: flex;
+	align-items: center;
+	gap: var(--sp-2);
+}
+
+.number {
+	font-family: var(--font-mono);
+	font-size: var(--fs-sm);
+	color: var(--c-accent);
+	width: 1em;
+	flex: none;
+}
+
+/* 16px：iOS 對焦字級小於 16px 的輸入框會自動放大頁面 */
+.item input {
+	width: 100%;
+	min-width: 0;
+	padding: var(--sp-2);
+	font-size: var(--fs-body);
+}

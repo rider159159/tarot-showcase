@@ -1,0 +1,263 @@
+// 慣例：自己的表 snake_case（逐欄 @map）、主鍵 UUIDv7、時間一律 timestamptz。
+// Better Auth 的四張表（user／session／account／verification）由 `pnpm auth:generate` 產出，不要手改。
+
+generator client {
+  provider        = "prisma-client"
+  output          = "../src/generated/prisma"
+  moduleFormat    = "esm"
+  previewFeatures = ["partialIndexes"]
+}
+
+datasource db {
+  provider = "postgresql"
+  // Prisma 7 起連線字串不寫在這裡，寫在 prisma.config.ts
+}
+
+/// 你自己的使用者（票 06）。業務表一律指向它，不直接碰 Better Auth 的 user。
+model AppUser {
+  id           String   @id @default(uuid(7)) @db.Uuid
+  userId       String   @unique @map("user_id")
+  displayName  String   @map("display_name")
+  /// 每天（台北時間）最多幾次 AI 回覆。null＝用預設 AI_DAILY_LIMIT；0＝不能用 AI
+  aiDailyLimit Int?     @map("ai_daily_limit")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user           User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  readings       Reading[]
+  messages       ReadingMessage[]
+  threads        ReadingThread[]
+  threadAnalyses ThreadAnalysis[]
+  threadMessages ThreadMessage[]
+  aiUsageHolds   AiUsageHold[]
+
+  @@map("app_user")
+}
+
+/// 一次占卜。軟刪除：只有這張表有 deleted_at，而且只能經過 repository 模組查（票 09）。
+
+model Reading {
+  id         String    @id @default(uuid(7)) @db.Uuid
+  appUserId  String    @map("app_user_id") @db.Uuid
+  /// 值域由 @tarot/content 的 SpreadKey 管，資料庫不約束（票 09 的 Q7）
+  spreadType String    @map("spread_type")
+  question   String?
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  deletedAt  DateTime? @map("deleted_at") @db.Timestamptz(6)
+
+  // ---- AI 解讀（第二版 M1，票 09 預留的形狀；舊站的 readings 也有 interpretation）----
+  /// AI 解讀的全文。null＝還沒解讀
+  interpretation String?
+  /// 解讀完成的時間（也拿來算每日用量）
+  interpretedAt  DateTime? @map("interpreted_at") @db.Timestamptz(6)
+  /// 解讀用的 persona（prompt 的識別字串），第一版只有 default-warm
+  readerId       String?   @map("reader_id")
+
+  // ---- 問題串（連續提問）。null＝不屬於任何串；一筆紀錄最多在一個串裡 ----
+  threadId String? @map("thread_id") @db.Uuid
+
+  // ---- 使用者對這題的補充說明（多題解讀時逐題寫；單題解讀與整串分析的 prompt 都會帶上）----
+  /// null＝沒寫
+  note          String?
+  /// 補充說明最後改的時間：比整串分析還新＝那份分析過期了
+  noteUpdatedAt DateTime? @map("note_updated_at") @db.Timestamptz(6)
+
+  // ---- 後記（GLOSSARY.md「後記」、抽牌流程規劃（未公開）「後記」）：問卜者事後補寫的「後來怎麼樣」 ----
+  // 跟上面的補充說明是兩回事：補充說明是占卜當時的背景，單筆解讀會讀；後記是解讀之後才寫的，只有整串分析讀。
+  /// null＝沒寫（或寫了又清掉）
+  afterword          String?
+  /// 後記最後改的時間（新增、修改、清掉都算）：比整串分析還新＝那份分析過期了
+  afterwordUpdatedAt DateTime? @map("afterword_updated_at") @db.Timestamptz(6)
+
+  // ---- 逆位（抽牌流程規劃（未公開）「逆位」）----
+  /// 這次有沒有用逆位（問卜者在抽牌表單上決定）。false＝每張牌（含補助牌、感受牌）都是正位。
+  /// 預設 true：這個欄位上線前的紀錄都是隨機正逆位抽的
+  useReversals Boolean @default(true) @map("use_reversals")
+
+  appUser  AppUser          @relation(fields: [appUserId], references: [id], onDelete: Cascade)
+  cards    ReadingCard[]
+  messages ReadingMessage[]
+  thread   ReadingThread?   @relation(fields: [threadId], references: [id], onDelete: SetNull)
+
+  @@index([appUserId, createdAt(sort: Desc)], where: { deletedAt: null }, map: "reading_user_active_idx")
+  @@index([threadId, createdAt])
+  @@map("reading")
+}
+
+/// 一次占卜抽到的一張牌。只存 card_id，牌義跟著程式碼走（票 09 的 Q6）。
+
+model ReadingCard {
+  readingId     String  @map("reading_id") @db.Uuid
+  positionIndex Int     @map("position_index")
+  /// 值域由 @tarot/content 的 CardId 管，資料庫不約束
+  cardId        String  @map("card_id")
+  isReversed    Boolean @map("is_reversed")
+  /// 補助牌：說明這張主牌要表達牌義的哪個方向。null＝補助牌上線前抽的舊紀錄
+  supportCardId     String?  @map("support_card_id")
+  supportIsReversed Boolean? @map("support_is_reversed")
+  /// 使用者抽牌前自訂的位置名稱（六芒星）。null＝用牌陣預設，舊紀錄都是 null
+  positionLabel     String?  @map("position_label")
+  /// 抽牌時觸發自動抽牌成為「牌眼」（問題核心）。舊紀錄與未觸發皆為 false
+  isEye             Boolean  @default(false) @map("is_eye")
+
+  reading Reading @relation(fields: [readingId], references: [id], onDelete: Cascade)
+
+  @@id([readingId, positionIndex])
+  @@index([cardId])
+  @@map("reading_card")
+}
+
+model User {
+  id            String    @id
+  name          String
+  email         String
+  emailVerified Boolean   @default(false)
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  sessions      Session[]
+  accounts      Account[]
+  appUser       AppUser?
+
+  @@unique([email])
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([token])
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}
+
+/// 解讀後的追問（第二版 M3）。跟著 reading 走：reading 軟刪除後一起看不到，只能經過 readings/repository.ts 查。
+model ReadingMessage {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  readingId String   @map("reading_id") @db.Uuid
+  appUserId String   @map("app_user_id") @db.Uuid
+  /// user 或 assistant，值域由 API 管（同 spread_type 的做法）
+  role      String
+  content   String
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  reading Reading @relation(fields: [readingId], references: [id], onDelete: Cascade)
+  appUser AppUser @relation(fields: [appUserId], references: [id], onDelete: Cascade)
+
+  @@index([readingId, createdAt])
+  @@index([appUserId, createdAt(sort: Desc)])
+  @@map("reading_message")
+}
+
+/// 問題串：針對同一件事連續抽的好幾筆紀錄。成員是 reading.thread_id 指過來的那些，依抽牌時間排序。
+/// 軟刪除（跟 reading 同一套）：刪掉的串連同分析一起看不到，只能經過 threads/repository.ts 查。
+model ReadingThread {
+  id        String    @id @default(uuid(7)) @db.Uuid
+  appUserId String    @map("app_user_id") @db.Uuid
+  title     String
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt DateTime? @map("deleted_at") @db.Timestamptz(6)
+
+  appUser  AppUser          @relation(fields: [appUserId], references: [id], onDelete: Cascade)
+  readings Reading[]
+  analyses ThreadAnalysis[]
+
+  @@index([appUserId, updatedAt(sort: Desc)], where: { deletedAt: null }, map: "reading_thread_user_active_idx")
+  @@map("reading_thread")
+}
+
+/// 一次「整串一起分析」。重新分析就多一列，最新的一列是現在的分析；舊的留著（錢花了、也算進每日用量）。
+model ThreadAnalysis {
+  id         String   @id @default(uuid(7)) @db.Uuid
+  threadId   String   @map("thread_id") @db.Uuid
+  appUserId  String   @map("app_user_id") @db.Uuid
+  content    String
+  /// 分析當下串裡有哪幾筆紀錄。跟現在的成員不一樣（加了、移出、刪了）＝過期
+  readingIds String[] @map("reading_ids") @db.Uuid
+  /// 使用者寫的「這次一起看的用意」（多題解讀），null＝沒寫，照一般的整串分析
+  purpose    String?
+  readerId   String   @map("reader_id")
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  thread   ReadingThread   @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  appUser  AppUser         @relation(fields: [appUserId], references: [id], onDelete: Cascade)
+  messages ThreadMessage[]
+
+  @@index([threadId, createdAt])
+  @@index([appUserId, createdAt(sort: Desc)])
+  @@map("thread_analysis")
+}
+
+/// 整串分析之後的追問。掛在某一次分析底下：重新分析後，新的分析從空白的對話開始。
+model ThreadMessage {
+  id         String   @id @default(uuid(7)) @db.Uuid
+  analysisId String   @map("analysis_id") @db.Uuid
+  appUserId  String   @map("app_user_id") @db.Uuid
+  /// user 或 assistant，值域由 API 管
+  role       String
+  content    String
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  analysis ThreadAnalysis @relation(fields: [analysisId], references: [id], onDelete: Cascade)
+  appUser  AppUser        @relation(fields: [appUserId], references: [id], onDelete: Cascade)
+
+  @@index([analysisId, createdAt])
+  @@index([appUserId, createdAt(sort: Desc)])
+  @@map("thread_message")
+}
+
+/// AI 每日額度的預扣（還在跑的 AI 回覆）。呼叫 AI 之前，在「每人一把」的 advisory lock 裡檢查額度並插一筆，
+/// 回覆結束（成功或失敗）就刪掉：成功的那次改由存下來的回覆算，失敗的等於退回。
+/// 今天用了幾次＝已存的 AI 回覆＋這張表裡還沒過期的預扣（ai/quota.ts）。
+/// 部署砍掉跑到一半的回覆時刪不到，靠 created_at 過期（AI_HOLD_TTL_MS，比最久的回覆還長）自己失效。
+model AiUsageHold {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  appUserId String   @map("app_user_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  appUser AppUser @relation(fields: [appUserId], references: [id], onDelete: Cascade)
+
+  @@index([appUserId, createdAt])
+  @@map("ai_usage_hold")
+}

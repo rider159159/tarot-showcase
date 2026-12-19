@@ -1,0 +1,72 @@
+/* 後記：一筆紀錄底下，事後補寫的「後來怎麼樣」 */
+.afterword {
+	margin-top: var(--sp-4);
+	padding: var(--sp-3) var(--sp-4);
+	border-left: 2px solid var(--c-hairline-strong);
+	text-align: left;
+}
+
+/* 問題串的時間軸：還沒寫後記時只有一顆小按鈕，不加框 */
+.compact {
+	margin-top: var(--sp-2);
+	padding: 0;
+	border-left: none;
+}
+
+.heading {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var(--sp-1) var(--sp-3);
+	margin: 0 0 var(--sp-2);
+}
+
+.title {
+	display: block;
+	font-size: var(--fs-sm);
+	font-weight: var(--fw);
+	color: var(--c-accent);
+}
+
+/* 最多 1000 字：換行照使用者打的，沒有空格的長字串（例如貼網址）也要斷開，不能撐破外框 */
+.text {
+	margin: 0;
+	color: var(--c-text-2);
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+/* 16px：iOS 對焦字級小於 16px 的輸入框會自動放大頁面 */
+.input {
+	display: block;
+	width: 100%;
+	margin-top: var(--sp-2);
+	padding: var(--sp-2) var(--sp-3);
+	font-size: var(--fs-body);
+	resize: vertical;
+}
+
+.hint {
+	margin: var(--sp-1) 0 0;
+}
+
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--sp-2);
+	margin-top: var(--sp-3);
+}
+
+.compact .actions {
+	margin-top: 0;
+}
+
+.small {
+	font-size: var(--fs-xs);
+	padding: var(--sp-1) var(--sp-3);
+}
+
+.error {
+	margin-top: var(--sp-2);
+	text-align: left;
+}

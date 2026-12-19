@@ -1,0 +1,160 @@
+/* 抽牌前的儀式（靜心、洗牌）：一塊置中的區域，手機上不用捲動就看得到按鈕 */
+.ritual {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	min-height: 360px;
+	padding: var(--sp-6) var(--sp-4);
+	border-top: 1px solid var(--c-hairline);
+	border-bottom: 1px solid var(--c-hairline);
+	background: var(--c-surface-1);
+	text-align: center;
+}
+
+/* 程式對焦用（抽牌鈕不見了，焦點放這裡），不是可以點的東西，不畫外框 */
+.ritual:focus {
+	outline: none;
+}
+
+/* 呼吸圈、牌疊放這裡：高度固定，換步驟時下面的字不會跳 */
+.stage {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 190px;
+	margin-bottom: var(--sp-4);
+}
+
+/* ---- 靜心：一個圓，scale(1) → scale(1.4) → scale(1)，一次 3 秒 ---- */
+.circle {
+	width: 112px;
+	height: 112px;
+	border-radius: 50%;
+	border: 1px solid var(--c-accent);
+	background: radial-gradient(circle, rgb(216 212 224 / 0.18), rgb(216 212 224 / 0.03) 70%);
+	box-shadow: 0 0 24px rgb(216 212 224 / 0.18);
+}
+
+.breathing {
+	animation: breathe 3s ease-in-out both;
+}
+
+@keyframes breathe {
+	0%,
+	100% {
+		transform: scale(1);
+	}
+	50% {
+		transform: scale(1.4);
+	}
+}
+
+.message {
+	min-height: 1.8em;
+	margin: 0;
+	color: var(--c-text-1);
+	font-size: var(--fs-h3);
+	letter-spacing: var(--ls-heading);
+}
+
+/* 問題最多 500 字：只露前三行，手機上「跳過」才不會被擠到畫面外 */
+.question {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+	line-clamp: 3;
+	overflow: hidden;
+	max-width: 32em;
+	margin: var(--sp-2) 0 0;
+	color: var(--c-text-2);
+	font-size: var(--fs-sm);
+	overflow-wrap: anywhere;
+}
+
+/* 「跳過」：靠右下，旁邊一行小字說會記住 */
+.skipRow {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: var(--sp-2) var(--sp-3);
+	align-self: stretch;
+	margin-top: auto;
+	padding-top: var(--sp-6);
+}
+
+.skipNote {
+	font-size: var(--fs-xs);
+	color: var(--c-text-3);
+}
+
+.skip {
+	font-size: var(--fs-xs);
+	padding: var(--sp-1) var(--sp-4);
+}
+
+/* ---- 洗牌：5～7 張牌背疊在中間，按下去左右交錯錯開、輕轉，再收回中央淡出 ---- */
+.deck {
+	position: relative;
+	width: 76px;
+	aspect-ratio: 220 / 380;
+}
+
+.deck img {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+	/* 疊著的時候一張比一張高一點點，看得出是一疊 */
+	transform: translateY(calc(var(--i) * -1.5px));
+	filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.45));
+}
+
+/* 1.2 秒＋每張晚 50 毫秒起跑，最後一張約 1.45 秒結束；計時器 1.5 秒就往下走，不等動畫 */
+.shuffling img {
+	animation: shuffle 1.2s ease-in-out both;
+	animation-delay: calc(var(--i) * 50ms);
+}
+
+@keyframes shuffle {
+	0% {
+		transform: translate(0, 0) rotate(0deg);
+		opacity: 1;
+	}
+	25% {
+		transform: translate(var(--dx), var(--dy)) rotate(var(--rot));
+	}
+	50% {
+		transform: translate(calc(var(--dx) * -0.8), calc(var(--dy) * -1)) rotate(calc(var(--rot) * -1));
+	}
+	75% {
+		transform: translate(0, 0) rotate(0deg);
+		opacity: 1;
+	}
+	100% {
+		transform: translate(0, 0) scale(0.92);
+		opacity: 0;
+	}
+}
+
+.shuffleRow {
+	margin-top: auto;
+	padding-top: var(--sp-6);
+}
+
+.shuffleButton {
+	min-width: 10em;
+	padding: var(--sp-3) var(--sp-8);
+	font-size: var(--fs-body);
+}
+
+/* 減少動態效果：呼吸圈不動、牌疊不洗（程式那邊也會直接跳過，這裡是保險） */
+@media (prefers-reduced-motion: reduce) {
+	.breathing,
+	.shuffling img {
+		animation: none;
+	}
+}

@@ -1,0 +1,9 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    // DOM：page.evaluate／locator.evaluate 裡的程式跑在瀏覽器（document、getComputedStyle 這些）
+    "lib": ["ES2023", "DOM"],
+    "types": ["node"]
+  },
+  "include": ["playwright.config.ts", "support", "scripts", "tests"]
+}

@@ -1,0 +1,95 @@
+.panel {
+	margin-top: var(--sp-6);
+	padding: var(--sp-4);
+	border: 1px solid var(--c-hairline);
+	background: var(--c-surface-1);
+	text-align: left;
+}
+
+.title {
+	font-size: var(--fs-body);
+	color: var(--c-accent);
+	margin: 0 0 var(--sp-2);
+}
+
+.group {
+	margin: var(--sp-4) 0 0;
+	padding: 0;
+	border: none;
+}
+
+.group legend {
+	margin-bottom: var(--sp-2);
+}
+
+/* 一題：勾選列＋（勾了才出現的）補充說明 */
+.entry {
+	border-bottom: 1px solid var(--c-hairline);
+}
+
+.item {
+	display: flex;
+	gap: var(--sp-3);
+	align-items: flex-start;
+	padding: var(--sp-2) 0;
+	cursor: pointer;
+}
+
+/* 補充說明縮排對齊題目文字（勾選框寬＋間距） */
+.panel .note {
+	width: calc(100% - 1.6em);
+	margin: 0 0 var(--sp-3) 1.6em;
+}
+
+.item input {
+	margin-top: 0.3em;
+	flex: none;
+}
+
+.item > span {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.question {
+	color: var(--c-text-1);
+	overflow-wrap: anywhere;
+}
+
+.label {
+	display: block;
+	margin: var(--sp-4) 0 var(--sp-2);
+	font-family: var(--font-mono);
+	font-size: var(--fs-sm);
+	letter-spacing: var(--ls-mono);
+	color: var(--c-text-3);
+}
+
+/* 16px：iOS 對焦字級小於 16px 的輸入框會自動放大頁面 */
+.panel textarea {
+	display: block;
+	width: 100%;
+	padding: var(--sp-2) var(--sp-3);
+	font-size: var(--fs-body);
+	resize: vertical;
+}
+
+.warn {
+	margin: var(--sp-3) 0 0;
+	font-size: var(--fs-sm);
+	color: var(--c-warning);
+}
+
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--sp-3);
+	margin-top: var(--sp-4);
+}
+
+.link {
+	margin: var(--sp-3) 0 0;
+	text-align: right;
+	font-size: var(--fs-sm);
+}

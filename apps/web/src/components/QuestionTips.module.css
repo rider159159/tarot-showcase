@@ -1,0 +1,37 @@
+.tips {
+	margin-top: var(--sp-2);
+	font-size: var(--fs-sm);
+	color: var(--c-text-3);
+}
+
+.rule {
+	margin: 0;
+}
+
+.details {
+	margin-top: var(--sp-1);
+}
+
+.details summary {
+	cursor: pointer;
+	color: var(--c-text-2);
+	width: fit-content;
+}
+
+.heading {
+	margin: var(--sp-3) 0 var(--sp-1);
+	font-family: var(--font-mono);
+	font-size: var(--fs-xs);
+	letter-spacing: var(--ls-mono);
+	color: var(--c-text-3);
+}
+
+.list {
+	margin: 0;
+	padding-left: var(--sp-6);
+	color: var(--c-text-2);
+}
+
+.why {
+	color: var(--c-text-3);
+}

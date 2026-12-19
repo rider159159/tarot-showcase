@@ -1,0 +1,11 @@
+.status {
+	text-align: center;
+	min-height: 1.5em;
+	color: var(--c-accent);
+	margin: 0 0 var(--sp-4);
+}
+
+.all {
+	display: block;
+	margin: 0 auto;
+}

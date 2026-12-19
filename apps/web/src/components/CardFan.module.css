@@ -1,0 +1,153 @@
+.counter {
+	font-family: var(--font-mono);
+	font-size: var(--fs-sm);
+	letter-spacing: var(--ls-mono);
+	color: var(--c-text-3);
+	text-align: center;
+	margin: 0 0 var(--sp-3);
+}
+
+.counter strong {
+	color: var(--c-accent);
+	font-size: var(--fs-h3);
+	font-weight: var(--fw);
+}
+
+.done {
+	color: var(--c-success);
+}
+
+/* 自動抽牌（牌眼）觸發提示：暖金色呼應占卜桌上的跳牌感應 */
+.eyeNotice {
+	text-align: center;
+	font-size: var(--fs-sm);
+	color: var(--c-warning);
+	background: rgba(201, 168, 106, 0.1);
+	border: 1px solid rgba(201, 168, 106, 0.35);
+	padding: var(--sp-2) var(--sp-4);
+	margin: 0 auto var(--sp-3);
+	animation: noticeIn 0.35s ease-out;
+}
+
+@keyframes noticeIn {
+	from {
+		opacity: 0;
+		transform: translateY(-4px);
+	}
+}
+
+/* 桌面展牌布面：不左右捲動，整副 78 張完整呈現在視野裡 */
+.table {
+	position: relative;
+	width: 100%;
+	overflow: hidden;
+	border: 1px solid var(--c-hairline);
+	background:
+		radial-gradient(ellipse at 50% 40%, rgba(216, 212, 224, 0.05) 0%, transparent 72%),
+		var(--c-surface-1);
+}
+
+.board {
+	position: relative;
+	width: 100%;
+}
+
+.card {
+	position: absolute;
+	display: block;
+	aspect-ratio: 220 / 380;
+	padding: 0;
+	margin: 0;
+	border: none;
+	background: transparent;
+	cursor: pointer;
+	transform: rotate(var(--rotate));
+	transform-origin: 50% 110%;
+	transition:
+		transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+		opacity 0.32s ease,
+		filter 0.2s ease;
+	animation: fanDeal 0.38s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+	animation-delay: var(--delay, 0ms);
+	-webkit-tap-highlight-color: transparent;
+}
+
+@keyframes fanDeal {
+	from {
+		opacity: 0;
+		transform: rotate(0deg) translateY(10px) scale(0.94);
+	}
+}
+
+.card img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	filter: drop-shadow(-1px 2px 3px rgb(0 0 0 / 0.55));
+	pointer-events: none;
+}
+
+.card:not(:disabled):hover,
+.card:focus-visible {
+	transform: rotate(var(--rotate)) translateY(-14px) scale(1.08);
+	z-index: 300 !important;
+	outline: none;
+}
+
+.card:not(:disabled):hover img,
+.card:focus-visible img {
+	filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.65)) drop-shadow(0 0 6px rgba(216, 212, 224, 0.35));
+}
+
+.card:disabled {
+	cursor: default;
+}
+
+/* 觸發自動抽牌（牌眼）：牌自己泛起金光、從牌海裡跳起來 */
+.eyeJump {
+	transform: rotate(0deg) translateY(-24px) scale(1.2);
+	z-index: 400 !important;
+	pointer-events: none;
+	animation: eyePulse 0.7s ease-in-out infinite alternate;
+}
+
+.eyeJump img {
+	filter:
+		drop-shadow(0 8px 14px rgb(0 0 0 / 0.75))
+		drop-shadow(0 0 12px rgba(201, 168, 106, 0.85));
+}
+
+@keyframes eyePulse {
+	from {
+		transform: rotate(-1.5deg) translateY(-22px) scale(1.18);
+	}
+	to {
+		transform: rotate(1.5deg) translateY(-28px) scale(1.24);
+	}
+}
+
+/* 點走（或自動抽走）的牌：往上飛走、淡出，原位留出真實的空隙 */
+.picked {
+	opacity: 0;
+	transform: rotate(0deg) translateY(-56px) scale(1.08);
+	pointer-events: none;
+}
+
+.caption {
+	text-align: center;
+	font-size: var(--fs-xs);
+	color: var(--c-text-3);
+	margin: var(--sp-2) 0 0;
+}
+
+/* 減少動態效果：選走的牌直接消失、不播進場或滑動動畫 */
+@media (prefers-reduced-motion: reduce) {
+	.card {
+		transition: none;
+		animation: none;
+	}
+	.eyeNotice,
+	.eyeJump {
+		animation: none;
+	}
+}

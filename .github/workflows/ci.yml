@@ -1,0 +1,100 @@
+# 推上來就跑型別檢查、整合測試與 e2e。
+# 【鏡像版】正式 repo 的部署 job 已移除；這份只有測試。
+
+name: Test
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: tarot
+          POSTGRES_PASSWORD: tarot
+          POSTGRES_DB: tarot_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U tarot -d tarot_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+      # 頻率限制的 Redis store 要對真的 Redis 測（apps/api/src/rate-limit.test.ts）
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 12
+    env:
+      # 整合測試的資料庫（名字不是 _test 結尾會拒跑，見 apps/api/test/global-setup.ts）
+      TEST_DATABASE_URL: postgresql://tarot:tarot@localhost:5432/tarot_test
+      # 只給 RedisStore 的測試用；app 本身在測試裡還是放記憶體（vitest.config.ts 沒設 REDIS_URL）
+      REDIS_TEST_URL: redis://localhost:6379
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          cache: true
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: pnpm install --frozen-lockfile
+      # 前端的型別檢查會連後端一起看，Prisma client 要先產生
+      - run: pnpm --filter @tarot/api exec prisma generate
+      - run: pnpm typecheck
+      - run: pnpm test
+
+  # 使用者流程的 e2e（Playwright，e2e/）：跟 test 並行。前後端由 playwright.config.ts 的 webServer 自己起
+  # （前端照線上 next build 的 standalone 產物跑）。不設 ANTHROPIC_API_KEY，不會打到 Claude。
+  e2e:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: tarot
+          POSTGRES_PASSWORD: tarot
+          POSTGRES_DB: tarot_e2e
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U tarot -d tarot_e2e"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      # e2e 的資料庫（每次跑之前清空；名字不是 _e2e 結尾會拒跑，見 e2e/scripts/prepare-db.ts）
+      E2E_DATABASE_URL: postgresql://tarot:tarot@localhost:5432/tarot_e2e
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          cache: true
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: pnpm install --frozen-lockfile
+      # next build 會做型別檢查，前端的型別連著後端，Prisma client 要先產生
+      - run: pnpm --filter @tarot/api exec prisma generate
+      # 只要 headless 的 chromium（版本跟著 @playwright/test 走）
+      - run: pnpm --filter @tarot/e2e exec playwright install --with-deps --only-shell chromium
+      - run: pnpm e2e
+      - name: 失敗時上傳 Playwright 報告（截圖、trace）
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: e2e/playwright-report
+          retention-days: 14
